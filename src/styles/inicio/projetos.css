@@ -19,7 +19,8 @@
 .lista-projetos a:hover .proj-seta { translate: .4rem 0; color: var(--vermelho); }
 .previa { display: none; }
 
-@media (hover: hover) and (pointer: fine) {
+/* Computador com mouse e tela larga: linha única e prévia que segue o cursor. */
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
   .proj-mini { display: none; }
   .lista-projetos a { grid-template-columns: 1fr minmax(12rem, 22rem) 4rem 2rem; grid-template-areas: "nome tipo ano seta"; padding: 2rem 0; }
   .previa.pronta { display: block; }

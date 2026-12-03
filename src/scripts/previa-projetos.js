@@ -2,7 +2,7 @@
 
 const lista = document.querySelector('.lista-projetos');
 const previa = document.querySelector('.previa');
-if (lista && previa && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+if (lista && previa && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 48rem)').matches) {
   let x = 0, y = 0, px = 0, py = 0, rodando = false;
   // As imagens da prévia só começam a carregar quando a lista está perto de aparecer.
   if ('IntersectionObserver' in window) {
