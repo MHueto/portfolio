@@ -1,0 +1,55 @@
+/* ---------- 0. Abertura ---------- */
+.intro { position: relative; height: 100svh; background: var(--vermelho); }
+.com-abertura .intro { height: 360svh; background: none; z-index: 2; }
+.intro-palco {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  display: grid; place-items: center; background: var(--vermelho);
+  transition: opacity .7s var(--curva), visibility 0s;
+}
+/* Passagem para o site: o conteúdo já está embaixo do palco (main sobe 100svh);
+   quando o claro cobre tudo, o palco some e o texto de "Quem sou" se revela no lugar. */
+.com-abertura #inicio { position: relative; z-index: 1; margin-top: -100svh; }
+.com-abertura.dentro .intro-palco { opacity: 0; visibility: hidden; transition: opacity .7s var(--curva), visibility 0s .7s; }
+.com-abertura:not(.dentro) .quem .revela .linha > span { translate: 0 110%; }
+.com-abertura:not(.dentro) .quem .quem-rodape.revela { opacity: 0; translate: 0 1.5rem; }
+.intro-texto {
+  --fs: clamp(3rem, 13vw, 12rem);
+  color: var(--claro);
+  font-family: var(--titulo); font-stretch: 125%; font-weight: 900;
+  font-size: var(--fs); line-height: .86; letter-spacing: -.02em;
+  display: grid; justify-items: start;
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transform: scale(var(--zoom, 1));
+}
+.intro-linha { display: block; white-space: nowrap; perspective: 14em; }
+.grupo { display: inline; }
+/* Celular em pé: DEVELOPER quebra em DEVE / LOPER para as letras ficarem grandes. */
+@media (max-aspect-ratio: 4/5) {
+  .grupo { display: block; }
+}
+.letra {
+  display: inline-block;
+  /* Progresso de cada letra: a mesma rolagem, com atraso pela posição (--i). */
+  --q: clamp(0, calc(var(--p, 0) * 2), 1);
+  --l: clamp(0, calc(var(--q) * 1.7 - var(--i) * .06), 1);
+  transform: rotateY(calc(var(--l) * 360deg)) translateY(calc(sin(var(--l) * 180deg) * -.1em));
+}
+.medindo .letra, .medindo .intro-texto { transform: none !important; }
+.intro-cobre {
+  position: absolute; inset: 0; background: var(--claro); pointer-events: none;
+  clip-path: circle(var(--r, 0px) at var(--fx, 50%) var(--fy, 50%));
+}
+.intro-dica {
+  position: absolute; bottom: 1.5rem; left: 50%; translate: -50% 0; margin: 0;
+  display: none; align-items: center; gap: .6rem;
+  color: var(--claro); font: 700 .95rem var(--titulo); font-stretch: 110%;
+}
+.com-abertura .intro-dica { display: flex; opacity: clamp(0, calc(1 - var(--p, 0) * 12), 1); }
+.seta { width: .7rem; height: .7rem; border-right: 2px solid; border-bottom: 2px solid; rotate: 45deg; animation: seta 1.6s var(--curva) infinite; }
+@keyframes seta { 50% { translate: 0 .3rem; } }
+.intro-pular {
+  position: absolute; top: 1.25rem; right: var(--margem); z-index: 5;
+  color: var(--claro); font: 700 .9rem var(--titulo); font-stretch: 110%;
+  text-decoration: none; border-bottom: 2px solid transparent;
+}
+.intro-pular:hover { border-color: currentColor; }

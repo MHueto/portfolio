@@ -1,0 +1,106 @@
+/* Visual do site conceito "ponto-do-cafe" (página: src/pages/conceitos/ponto-do-cafe.astro). */
+
+:root {
+  --papel: #f6f0e6; --tinta: #2b1d16; --suave: #6b5446; --terracota: #a8431f; --verde: #2f4a3a; --creme: #eadfcc;
+  --serifa: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --margem: clamp(1.25rem, 5vw, 4.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--texto); font-size: 1.0625rem; line-height: 1.6; }
+svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1, h2, h3, .logo, .espaco-frase, .horario dd { font-family: var(--serifa); font-optical-sizing: auto; }
+h1, h2, h3 { margin: 0; font-weight: 400; letter-spacing: -.02em; }
+h2 { font-size: clamp(2.6rem, 6.5vw, 4.75rem); line-height: 1; }
+
+/* Menu: o "ponto" terracota é a marca do café */
+.topo {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem;
+  padding: .9rem var(--margem); background: rgb(246 240 230 / .94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--creme);
+}
+.logo { display: inline-flex; align-items: baseline; font-size: 1.55rem; font-weight: 600; line-height: 1; text-decoration: none; letter-spacing: -.02em; }
+.logo span { width: .32em; height: .32em; margin-left: .08em; border-radius: 50%; background: var(--terracota); }
+.topo nav { display: none; gap: 2rem; font-size: .95rem; }
+.topo nav a { text-decoration: none; }
+.topo nav a:hover { color: var(--terracota); }
+@media (min-width: 48rem) { .topo nav { display: flex; } }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .75rem 1.6rem; border: 0; border-radius: 99px;
+  background: var(--terracota); color: var(--papel); font: 700 1.05rem/1 var(--texto); text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.botao:hover { background: #8b3618; }
+.link { font-weight: 700; text-decoration-color: var(--terracota); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* Herói */
+.heroi { display: grid; gap: 2.5rem; align-items: center; padding: clamp(2.5rem, 7vw, 5.5rem) var(--margem) clamp(3rem, 7vw, 6rem); overflow: hidden; }
+.heroi h1 { font-size: clamp(3.1rem, 8.4vw, 7rem); font-weight: 300; line-height: .98; }
+.heroi em { font-style: normal; font-weight: 650; color: var(--terracota); }
+.heroi p { max-width: 40ch; margin: 1.5rem 0 2rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--suave); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.xicara { width: min(100%, 34rem); justify-self: center; }
+.onda { opacity: 0; transform-box: fill-box; transform-origin: center; animation: onda 4s ease-out infinite; }
+@keyframes onda { 0% { scale: .25; opacity: .7; } 100% { scale: 1; opacity: 0; } }
+@media (min-width: 60rem) { .heroi { grid-template-columns: 1.1fr .9fr; min-height: min(50rem, calc(100svh - 7rem)); } }
+
+/* O espaço */
+.espaco { display: grid; gap: 2rem; padding: clamp(3.5rem, 8vw, 6.5rem) var(--margem); background: var(--verde); color: var(--papel); }
+.espaco-frase { margin: 0; max-width: 24ch; font-size: clamp(1.9rem, 4.4vw, 3.4rem); font-weight: 300; line-height: 1.12; letter-spacing: -.015em; }
+.espaco ul { display: grid; gap: .9rem; align-content: center; margin: 0; padding: 0; list-style: none; font-size: 1.1rem; }
+.espaco li { display: flex; align-items: center; gap: .8rem; }
+.espaco li::before { content: ''; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #e98a5f; }
+@media (min-width: 60rem) { .espaco { grid-template-columns: 1.6fr 1fr; align-items: center; } }
+
+/* Cardápio com pontilhado entre o nome e o preço */
+.cardapio { max-width: 78rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) var(--margem); }
+.cardapio-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 2.5rem; }
+.cardapio-cabeca p { margin: 0; color: var(--suave); }
+.cardapio-grupos { display: grid; gap: 2.5rem 4.5rem; }
+@media (min-width: 52rem) { .cardapio-grupos { grid-template-columns: 1fr 1fr; } }
+.grupo h3 { margin-bottom: .75rem; padding-bottom: .5rem; border-bottom: 2px solid var(--tinta); font-size: 1.8rem; font-weight: 500; }
+.grupo ul { margin: 0; padding: 0; list-style: none; }
+.grupo li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 0 .6rem; padding: .85rem 0; border-bottom: 1px solid var(--creme); }
+.nome { font-weight: 700; font-size: 1.1rem; }
+.pontos { border-bottom: 2px dotted #b9a58f; translate: 0 -.3em; }
+.preco { font-family: var(--serifa); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.desc { grid-column: 1 / -1; color: var(--suave); font-size: .95rem; }
+
+/* Horário */
+.horario { padding: clamp(3.5rem, 8vw, 6.5rem) var(--margem); background: var(--creme); }
+.horario h2, .horario dl { max-width: 78rem; margin-inline: auto; }
+.horario h2 { margin-bottom: 1.5rem; }
+.horario dl { margin-block: 0; }
+.horario dl div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.1rem 0; border-top: 1px solid #d6c7b0; }
+.horario dt { font-weight: 700; font-size: 1.1rem; }
+.horario dd { margin: 0; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 300; line-height: 1.05; }
+.horario small { font-family: var(--texto); font-size: 1rem; color: var(--suave); }
+
+/* Contato */
+.contato { display: grid; gap: 2rem; max-width: 78rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) var(--margem); }
+.contato > div p { max-width: 34ch; color: var(--suave); font-size: 1.15rem; }
+.contato form { display: grid; gap: .7rem; padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: 1.5rem; background: #fffaf2; border: 1px solid var(--creme); }
+.contato label { font-weight: 700; }
+.contato textarea {
+  width: 100%; padding: .9rem 1rem; border: 2px solid #cdbba3; border-radius: .9rem; background: var(--papel);
+  font: inherit; color: inherit; resize: vertical;
+}
+.contato textarea:focus { outline: 3px solid var(--terracota); outline-offset: 1px; border-color: var(--terracota); }
+.contato .botao { justify-self: start; margin-top: .4rem; }
+.nota-conceito { margin: .4rem 0 0; font-size: .9rem; color: var(--suave); }
+@media (min-width: 52rem) { .contato { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+
+/* Rodapé */
+.rodape { display: grid; justify-items: start; gap: .6rem; padding: 2.5rem var(--margem) 3rem; background: var(--tinta); color: var(--papel); }
+.rodape p { margin: 0; }
+.rodape .rodape-credito { max-width: 60ch; font-size: .9rem; color: #cdbba8; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .onda { animation: none; }
+}
+.captura .onda { animation: none; }

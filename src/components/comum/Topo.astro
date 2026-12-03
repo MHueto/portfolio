@@ -1,0 +1,15 @@
+---
+// Menu do site. Na página inicial os links são âncoras; nas outras páginas voltam para a inicial.
+const { base = '' } = Astro.props;
+---
+<header class="topo">
+  <a class="marca" href={base || '/'}>Mateus Hueto</a>
+  <nav aria-label="Principal">
+    <ul>
+      <li class="nav-extra"><a href={`${base}#servicos`}>O que eu faço</a></li>
+      <li class="nav-extra"><a href={`${base}#projetos`}>Projetos</a></li>
+      <li class="nav-extra"><a href={`${base}#sobre`}>Sobre</a></li>
+      <li><a class="nav-contato" href={`${base}#contato`}>Contato</a></li>
+    </ul>
+  </nav>
+</header>

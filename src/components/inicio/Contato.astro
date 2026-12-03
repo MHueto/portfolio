@@ -1,0 +1,52 @@
+---
+// Contato: canais (WhatsApp, e-mail, Instagram, GitHub) e o formulário.
+// Os contatos vêm de src/data/site.js. O e-mail é montado pelo JS, para dificultar spam.
+import { site, linkWhatsApp } from '../../data/site.js';
+
+const mensagem = `Oi, ${site.nomeCurto}! Vi seu portfólio e quero conversar sobre um projeto.`;
+---
+<section class="contato" id="contato" aria-labelledby="contato-titulo">
+  <h2 id="contato-titulo" class="revela"><span class="linha"><span>Vamos conversar?</span></span></h2>
+  <div class="contato-grade">
+    <ul class="canais">
+      <li>
+        <a href={linkWhatsApp(mensagem)} target="_blank" rel="noopener">
+          <span class="canal-nome">WhatsApp</span>
+          <span class="canal-valor">{site.whatsappVisivel}</span>
+        </a>
+      </li>
+      <li>
+        <a class="email" data-u={site.emailUsuario} data-d={site.emailDominio} href="#contato">
+          <span class="canal-nome">E-mail</span>
+          <span class="canal-valor">{site.emailUsuario} [arroba] {site.emailDominio}</span>
+        </a>
+      </li>
+      {site.instagram && (
+        <li><a href={site.instagram} target="_blank" rel="noopener"><span class="canal-nome">Instagram</span><span class="canal-valor">{site.instagram.replace(/^https?:\/\/(www\.)?/, '')}</span></a></li>
+      )}
+      <li>
+        <a href={site.github} target="_blank" rel="noopener">
+          <span class="canal-nome">GitHub</span>
+          <span class="canal-valor">{site.github.replace('https://', '')}</span>
+        </a>
+      </li>
+    </ul>
+
+    <form class="formulario" id="form-contato" data-whats={site.whatsapp}>
+      <p class="form-titulo">Ou escreva aqui e escolha por onde enviar:</p>
+      <label for="f-nome">Seu nome</label>
+      <input id="f-nome" name="nome" autocomplete="name" required maxlength="60" />
+      <label for="f-msg">Mensagem</label>
+      <textarea id="f-msg" name="mensagem" rows="4" required maxlength="800" placeholder="Ex.: Quero um site para minha empresa com orçamento pelo WhatsApp."></textarea>
+      <div class="form-botoes">
+        <button type="submit" name="canal" value="whatsapp" class="botao">Enviar pelo WhatsApp</button>
+        <button type="submit" name="canal" value="email" class="botao botao-contorno">Enviar por e-mail</button>
+      </div>
+      <p class="form-nota">Nada é guardado neste site: o botão só abre o seu WhatsApp ou e-mail com a mensagem pronta.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/contato.js';
+</script>

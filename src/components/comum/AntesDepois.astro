@@ -1,0 +1,19 @@
+---
+// Comparação antes/depois com um controle deslizante (funciona com mouse, toque e teclado).
+import { Image } from 'astro:assets';
+const { antes, depois, altAntes, altDepois } = Astro.props;
+---
+<div class="comparar" style="--pos: 50%">
+  <Image src={depois} alt={altDepois} widths={[640, 1000, 1440]} sizes="(min-width: 75rem) 70rem, 94vw" class="comparar-img" />
+  <div class="comparar-antes">
+    <Image src={antes} alt={altAntes} widths={[640, 1000, 1440]} sizes="(min-width: 75rem) 70rem, 94vw" class="comparar-img" />
+  </div>
+  <span class="comparar-etiqueta comparar-etiqueta-antes" aria-hidden="true">Antes</span>
+  <span class="comparar-etiqueta comparar-etiqueta-depois" aria-hidden="true">Depois</span>
+  <span class="comparar-linha" aria-hidden="true"><span class="comparar-alca"></span></span>
+  <input class="comparar-controle" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o site antigo (antes) com o novo (depois)" />
+</div>
+
+<script>
+  import '../../scripts/antes-depois.js';
+</script>

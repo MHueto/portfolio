@@ -1,0 +1,18 @@
+---
+// Caso de destaque: o antes e depois da Eletromin. Os textos vêm de src/data/projetos.js.
+import AntesDepois from '../comum/AntesDepois.astro';
+import { projetos } from '../../data/projetos.js';
+
+const eletromin = projetos.find((p) => p.slug === 'eletromin');
+---
+<section class="caso" aria-labelledby="caso-titulo">
+  <div class="caso-cabeca">
+    <h2 id="caso-titulo" class="revela"><span class="linha"><span>Antes e depois</span></span></h2>
+    <p>{eletromin.resumo}</p>
+  </div>
+  <AntesDepois {...eletromin.antesDepois} />
+  <ul class="caso-entregas">
+    {eletromin.entregas.slice(0, 3).map((e) => <li>{e}</li>)}
+  </ul>
+  <a class="link-seta" href="/projetos/eletromin/">Ver o projeto completo</a>
+</section>

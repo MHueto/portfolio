@@ -1,0 +1,112 @@
+---
+// Página de cada projeto, gerada a partir de src/data/projetos.js.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/comum/Topo.astro';
+import Rodape from '../../components/comum/Rodape.astro';
+import AntesDepois from '../../components/comum/AntesDepois.astro';
+import { site } from '../../data/site.js';
+import { projetos } from '../../data/projetos.js';
+
+export function getStaticPaths() {
+  return projetos.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { projeto: p, proximo: projetos[(i + 1) % projetos.length] },
+  }));
+}
+
+const { projeto: p, proximo } = Astro.props;
+const conceito = p.categoria === 'Conceito';
+const url = `${site.url}/projetos/${p.slug}/`;
+const dados = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: p.nome,
+    description: p.resumo,
+    genre: p.categoria,
+    url,
+    dateCreated: p.ano,
+    inLanguage: 'pt-BR',
+    creator: { '@id': `${site.url}/#mateus` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Projetos', item: `${site.url}/#projetos` },
+      { '@type': 'ListItem', position: 3, name: p.nome, item: url },
+    ],
+  },
+];
+const externo = (u) => u.startsWith('http');
+---
+<Base titulo={`${p.nome}: ${p.tipo} | Mateus Hueto`} descricao={p.resumo} tipo="article" dados={dados}>
+  <Topo base="/" />
+  <main id="inicio" class="projeto">
+    <nav class="trilha" aria-label="Você está em">
+      <a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/#projetos">Projetos</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.nome}</span>
+    </nav>
+    <header class="projeto-cabeca">
+      <h1 class="revela"><span class="linha"><span>{p.nome}</span></span></h1>
+      <p class="projeto-tipo"><span class="proj-categoria">{p.categoria}</span>{p.tipo} · {p.ano}</p>
+      <p class="projeto-resumo">{p.resumo}</p>
+      {conceito && (
+        <p class="projeto-conceito">Este é um projeto conceito: o negócio é fictício e foi criado para mostrar um estilo de site. Num projeto de verdade, entram as fotos, os textos e as cores do seu negócio.</p>
+      )}
+      {p.links.length > 0 && (
+        <ul class="projeto-links">
+          {p.links.map((l) => (
+            <li>
+              {externo(l.url)
+                ? <a class="botao botao-contorno" href={l.url} target="_blank" rel="noopener">{l.rotulo}</a>
+                : <a class="botao" href={l.url}>{l.rotulo}</a>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {p.nota && <p class="projeto-nota">{p.nota}</p>}
+    </header>
+
+    {p.antesDepois && <AntesDepois {...p.antesDepois} />}
+
+    {p.imagens && p.imagens.length > 0 && (
+      <div class="projeto-imagens">
+        {p.imagens.map((img) => (
+          <figure class={img.celular ? 'celular' : undefined}>
+            <Image
+              src={img.src}
+              alt={img.alt}
+              widths={img.celular ? [320, 640] : [640, 1000, 1440]}
+              sizes={img.celular ? '20rem' : '(min-width: 75rem) 70rem, 94vw'}
+              class={p.pixel ? 'pixel' : undefined}
+            />
+            <figcaption>{img.legenda}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+
+    <div class="projeto-detalhes">
+      <section aria-labelledby="entregas-titulo">
+        <h2 id="entregas-titulo">{conceito ? 'O que este conceito mostra' : 'O que foi feito'}</h2>
+        <ul class="entregas">{p.entregas.map((e) => <li>{e}</li>)}</ul>
+      </section>
+    </div>
+
+    <a class="proximo" href={`/projetos/${proximo.slug}/`}>
+      <span class="proximo-rotulo">Próximo projeto</span>
+      <span class="proximo-nome">{proximo.nome}</span>
+    </a>
+
+    <section class="projeto-contato">
+      <h2>Quer algo assim?</h2>
+      <a class="botao" href="/#contato">Vamos conversar</a>
+    </section>
+  </main>
+  <Rodape />
+  <script>
+    import '../../scripts/revelar.js';
+  </script>
+</Base>

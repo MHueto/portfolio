@@ -1,0 +1,67 @@
+---
+// "O que eu faço": a seção fica presa na tela e a rolagem para baixo faz os painéis andarem para o lado.
+// Sem JS (ou com pouco movimento), vira uma faixa com rolagem lateral normal.
+import { Image } from 'astro:assets';
+import { projetos } from '../../data/projetos.js';
+const p = Object.fromEntries(projetos.map((x) => [x.slug, x]));
+
+// Painéis com a imagem de um projeto. Os dois últimos (abertura e medidas) são feitos em HTML e CSS.
+const comImagem = [
+  { slug: 'eletromin', titulo: 'Sites para empresas e comércios', texto: 'Catálogo, pedido de orçamento e páginas feitas para aparecer no Google. Tudo claro e rápido no celular.', link: 'Projeto real: Eletromin' },
+  { slug: 'chapa-41', titulo: 'Cardápio e pedido pelo WhatsApp', texto: 'Para restaurantes e lanchonetes: um cardápio fácil de ler na tela pequena e o pedido chegando pronto.', link: 'Conceito: Chapa 41' },
+  { slug: 'lambeijo', titulo: 'Serviços, preços e agendamento', texto: 'Para quem atende com hora marcada: o cliente entende o preço, tira as dúvidas e já agenda.', link: 'Conceito: Lambeijo' },
+  { slug: 'ponto-do-cafe', titulo: 'Site antigo? Eu refaço', texto: 'Pego o site que já existe e deixo moderno, leve e com a cara do negócio, sem perder o que funciona.', link: 'Antes e depois: Ponto do Café' },
+];
+const total = comImagem.length + 2;
+---
+<section class="galeria" id="servicos" aria-labelledby="servicos-titulo">
+  <div class="galeria-palco">
+    <div class="galeria-cabeca">
+      <h2 id="servicos-titulo" class="revela"><span class="linha"><span>O que eu faço</span></span></h2>
+      <p class="galeria-contador" aria-hidden="true"><span data-atual>1</span> / {total}</p>
+    </div>
+    <ol class="galeria-trilho">
+      {comImagem.map((c) => (
+        <li class="painel">
+          <div class="painel-midia">
+            <Image src={p[c.slug].capa} alt={p[c.slug].capaAlt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 52vw, 86vw" />
+          </div>
+          <div class="painel-texto">
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+            <a href={`/projetos/${c.slug}/`}>{c.link}</a>
+          </div>
+        </li>
+      ))}
+      <li class="painel">
+        <div class="painel-midia painel-abertura" aria-hidden="true">
+          <span>WEB</span><span>DEVELOPER</span>
+        </div>
+        <div class="painel-texto">
+          <h3>Animação e identidade própria</h3>
+          <p>Um site com cara de marca, não de modelo pronto. A abertura deste portfólio é um exemplo.</p>
+          <a href="#intro">Ver a abertura de novo</a>
+        </div>
+      </li>
+      <li class="painel">
+        <div class="painel-midia painel-medidas">
+          <dl>
+            <div><dt>Celular primeiro</dt><dd>pensado na tela pequena antes da grande</dd></div>
+            <div><dt>Leve</dt><dd>imagens otimizadas e pouco código</dd></div>
+            <div><dt>Encontrável</dt><dd>preparado para aparecer no Google</dd></div>
+            <div><dt>Acessível</dt><dd>contraste, teclado e leitores de tela</dd></div>
+          </dl>
+        </div>
+        <div class="painel-texto">
+          <h3>Rápido, encontrável e acessível</h3>
+          <p>O que não aparece, mas decide se o cliente fica: o site abre rápido, aparece no Google e funciona para todo mundo.</p>
+          <a href="#contato">Quero um site assim</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/galeria.js';
+</script>

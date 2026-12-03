@@ -1,0 +1,181 @@
+---
+// CONCEITO: "Lambeijo", pet shop fictício de banho e tosa.
+// Feito só com HTML e CSS: a tabela muda o preço conforme o porte (radio + :has())
+// e as perguntas frequentes abrem e fecham com <details>, sem JavaScript.
+import '@fontsource-variable/fredoka';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import FaixaConceito from '../../components/conceitos/FaixaConceito.astro';
+import '../../styles/conceitos/lambeijo.css'; // todo o visual deste conceito
+
+const servicos = [
+  { nome: 'Banho', desc: 'Shampoo neutro, condicionador, secagem sem pressa e perfume suave (só se você quiser).' },
+  { nome: 'Banho e tosa', desc: 'Tosa higiênica ou completa, na máquina ou na tesoura, do jeito que seu pet fica confortável.' },
+  { nome: 'Hidratação', desc: 'Para pelo ressecado ou embolado. Fica macio e mais fácil de escovar em casa.' },
+  { nome: 'Unhas e ouvidos', desc: 'Corte de unhas e limpeza dos ouvidos, com calma e petisco no final.' },
+];
+const portes = [
+  { id: 'p', nome: 'Pequeno', peso: 'até 10 kg' },
+  { id: 'm', nome: 'Médio', peso: '10 a 25 kg' },
+  { id: 'g', nome: 'Grande', peso: 'mais de 25 kg' },
+];
+const precos = [
+  { nome: 'Banho', p: 45, m: 55, g: 70 },
+  { nome: 'Banho e tosa higiênica', p: 60, m: 75, g: 95 },
+  { nome: 'Banho e tosa completa', p: 80, m: 100, g: 130 },
+  { nome: 'Hidratação (adicional)', p: 25, m: 30, g: 40 },
+  { nome: 'Unhas e ouvidos', p: 15, m: 15, g: 20 },
+];
+const duvidas = [
+  { q: 'Precisa estar com as vacinas em dia?', r: 'Sim. Pedimos a carteirinha com a polivalente e a antirrábica em dia, para a segurança de todos os pets que passam por aqui.' },
+  { q: 'Quanto tempo demora?', r: 'O banho leva de 1h a 1h30. Com tosa, até 2h30. Avisamos pelo WhatsApp quando estiver pronto, com foto.' },
+  { q: 'Vocês atendem gatos?', r: 'Sim, com horário exclusivo e sala separada, longe do barulho dos secadores.' },
+  { q: 'Como funciona o táxi dog?', r: 'Buscamos e levamos em casa, numa caixa de transporte limpa e presa ao carro. O valor depende da distância.' },
+];
+const agendar = 'https://wa.me/?text=' + encodeURIComponent('Oi, Lambeijo! Quero agendar um banho para o meu pet.');
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lambeijo · Banho e tosa (projeto conceito)</title>
+  <meta name="description" content="Projeto conceito de Mateus Hueto: site de um pet shop fictício, com preços por porte, perguntas frequentes e agendamento pelo WhatsApp." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#dff2ff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <FaixaConceito nome="Lambeijo" />
+
+  <header class="topo">
+    <a class="logo" href="#inicio">lambeijo<span aria-hidden="true"></span></a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#precos">Preços</a>
+      <a href="#agendar">Como agendar</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao botao-pequeno" href={agendar} target="_blank" rel="noopener">Agendar</a>
+  </header>
+
+  <main id="inicio">
+    <section class="heroi" aria-labelledby="heroi-titulo">
+      <div class="heroi-texto">
+        <h1 id="heroi-titulo">Seu pet volta <mark>cheiroso</mark>, calmo e feliz.</h1>
+        <p>Banho e tosa com hora marcada, produtos suaves e gente com paciência de verdade. A gente busca e leva em casa.</p>
+        <div class="acoes">
+          <a class="botao" href={agendar} target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+          <a class="link" href="#precos">Ver os preços</a>
+        </div>
+        <ul class="selos">
+          <li>Táxi dog</li>
+          <li>Produtos hipoalergênicos</li>
+          <li>Foto do banho no WhatsApp</li>
+        </ul>
+      </div>
+
+      <svg class="mascote" viewBox="0 0 400 380" role="img" aria-label="Ilustração de um cachorro sorridente numa banheira cheia de espuma">
+        <g class="bolhas-fundo" fill="#fff" fill-opacity=".7" stroke="#23205c" stroke-width="3">
+          <circle cx="52" cy="70" r="18" /><circle cx="345" cy="48" r="24" /><circle cx="372" cy="146" r="12" /><circle cx="28" cy="164" r="10" />
+        </g>
+        <rect x="96" y="318" width="30" height="30" rx="10" fill="#23205c" />
+        <rect x="274" y="318" width="30" height="30" rx="10" fill="#23205c" />
+        <path d="M44 236H356V252Q356 330 286 330H114Q44 330 44 252Z" fill="#fff" stroke="#23205c" stroke-width="5" stroke-linejoin="round" />
+        <path d="M88 272Q118 300 168 298" fill="none" stroke="#bfe0ff" stroke-width="9" stroke-linecap="round" />
+        <circle cx="200" cy="140" r="78" fill="#f3b77f" stroke="#23205c" stroke-width="5" />
+        <ellipse cx="126" cy="132" rx="28" ry="54" transform="rotate(18 126 132)" fill="#b8743f" stroke="#23205c" stroke-width="5" />
+        <ellipse cx="274" cy="132" rx="28" ry="54" transform="rotate(-18 274 132)" fill="#b8743f" stroke="#23205c" stroke-width="5" />
+        <ellipse cx="200" cy="165" rx="42" ry="31" fill="#fde3c8" stroke="#23205c" stroke-width="4" />
+        <circle cx="170" cy="124" r="10" fill="#23205c" /><circle cx="230" cy="124" r="10" fill="#23205c" />
+        <circle cx="167" cy="120" r="3.5" fill="#fff" /><circle cx="227" cy="120" r="3.5" fill="#fff" />
+        <ellipse cx="148" cy="158" rx="12" ry="7" fill="#ff6f9c" opacity=".5" /><ellipse cx="252" cy="158" rx="12" ry="7" fill="#ff6f9c" opacity=".5" />
+        <path d="M186 152Q200 144 214 152Q211 166 200 168Q189 166 186 152Z" fill="#23205c" />
+        <path d="M200 168v8" stroke="#23205c" stroke-width="4" stroke-linecap="round" />
+        <path d="M195 181q5 15 10 0" fill="#ff6f9c" stroke="#23205c" stroke-width="3" stroke-linejoin="round" />
+        <path d="M188 178q6 8 12 0q6 8 12 0" fill="none" stroke="#23205c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="214" cy="60" r="15" fill="#fff" stroke="#23205c" stroke-width="4" />
+        <path d="M207 56a8 8 0 0 1 7-6" fill="none" stroke="#bfe0ff" stroke-width="3" stroke-linecap="round" />
+        <rect x="28" y="222" width="344" height="26" rx="13" fill="#ff6f9c" stroke="#23205c" stroke-width="5" />
+        <g fill="#fff" stroke="#23205c" stroke-width="5">
+          <circle cx="62" cy="214" r="30" /><circle cx="108" cy="200" r="34" /><circle cx="152" cy="216" r="22" /><circle cx="200" cy="222" r="20" />
+          <circle cx="246" cy="214" r="24" /><circle cx="292" cy="200" r="34" /><circle cx="338" cy="214" r="30" />
+        </g>
+        <g class="bolhas" fill="#fff" fill-opacity=".85" stroke="#23205c" stroke-width="3">
+          <circle cx="322" cy="112" r="14" /><circle cx="76" cy="118" r="10" /><circle cx="300" cy="150" r="7" />
+        </g>
+      </svg>
+    </section>
+
+    <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+      <h2 id="servicos-titulo">O que a gente faz</h2>
+      <ul>
+        {servicos.map((s) => (
+          <li><h3>{s.nome}</h3><p>{s.desc}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="precos" id="precos" aria-labelledby="precos-titulo">
+      <div class="precos-cabeca">
+        <h2 id="precos-titulo">Quanto custa?</h2>
+        <fieldset class="portes">
+          <legend>Escolha o porte do seu pet</legend>
+          <div class="portes-opcoes">
+            {portes.map((pt, i) => (
+              <>
+                <input type="radio" name="porte" id={`porte-${pt.id}`} checked={i === 0} />
+                <label for={`porte-${pt.id}`}><strong>{pt.nome}</strong> {pt.peso}</label>
+              </>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <table>
+        <caption class="sr">Preços por serviço e porte</caption>
+        <thead><tr><th scope="col">Serviço</th><th scope="col">Preço</th></tr></thead>
+        <tbody>
+          {precos.map((l) => (
+            <tr>
+              <th scope="row">{l.nome}</th>
+              <td>
+                {portes.map((pt) => (
+                  <span class="preco" data-porte={pt.id}><span class="preco-porte">{pt.nome}:</span> R$ {l[pt.id]}</span>
+                ))}
+              </td>
+            </tr>
+          ))}
+          <tr><th scope="row">Táxi dog</th><td><span class="preco-fixo">a partir de R$ 10</span></td></tr>
+        </tbody>
+      </table>
+      <p class="precos-nota">Preços de exemplo: a Lambeijo é um negócio fictício.</p>
+    </section>
+
+    <section class="agendar" id="agendar" aria-labelledby="agendar-titulo">
+      <h2 id="agendar-titulo">Agendar é rapidinho</h2>
+      <ol class="passos">
+        <li><span aria-hidden="true">1</span><h3>Escolha o serviço</h3><p>Veja acima o preço para o porte do seu pet.</p></li>
+        <li><span aria-hidden="true">2</span><h3>Chame no WhatsApp</h3><p>A mensagem já vai pronta. Você só diz o melhor dia e horário.</p></li>
+        <li><span aria-hidden="true">3</span><h3>Pode relaxar</h3><p>A gente busca, cuida e manda foto quando estiver prontinho.</p></li>
+      </ol>
+      <a class="botao" href={agendar} target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <p class="nota-conceito">Neste conceito o botão abre o WhatsApp com a mensagem pronta e você escolhe o contato. No site de verdade, a conversa vai direto para o pet shop.</p>
+    </section>
+
+    <section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+      <h2 id="duvidas-titulo">Dúvidas comuns</h2>
+      <div class="duvidas-lista">
+        {duvidas.map((d) => (
+          <details><summary>{d.q}</summary><p>{d.r}</p></details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="logo" href="#inicio">lambeijo<span aria-hidden="true"></span></a>
+    <p>Banho e tosa com hora marcada · segunda a sábado, das 8h às 18h.</p>
+    <p class="rodape-credito">Projeto conceito criado por <a href="/">Mateus Hueto</a>. A Lambeijo é um negócio fictício.</p>
+  </footer>
+</body>
+</html>

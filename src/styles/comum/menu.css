@@ -1,0 +1,25 @@
+/* ---------- Menu ---------- */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .8rem var(--margem); background: var(--claro); box-shadow: 0 1px 0 var(--linha);
+  transition: translate .7s var(--curva), opacity .7s var(--curva);
+}
+.com-abertura .topo { translate: 0 -120%; opacity: 0; }
+.com-abertura.dentro .topo { translate: 0 0; opacity: 1; }
+.marca { font-family: var(--titulo); font-stretch: 125%; font-weight: 900; font-size: 1.1rem; text-decoration: none; letter-spacing: -.01em; }
+.topo ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.75rem); }
+.topo li a:not(.nav-contato) { text-decoration: none; font-weight: 700; position: relative; }
+.topo li a:not(.nav-contato)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.2rem; height: 2px; background: var(--vermelho); scale: 0 1; transform-origin: right; transition: scale .4s var(--curva); }
+.topo li a:not(.nav-contato):hover::after { scale: 1 1; transform-origin: left; }
+.nav-extra { display: none; }
+.nav-contato {
+  display: inline-block; font-family: var(--titulo); font-stretch: 110%; font-weight: 800; text-decoration: none;
+  background: var(--marinho); color: var(--claro); padding: .55rem 1.1rem; border-radius: 99px;
+  transition: background-color .3s var(--curva);
+}
+.nav-contato:hover { background: var(--vermelho); }
+
+@media (min-width: 48rem) {
+  .nav-extra { display: list-item; }
+}

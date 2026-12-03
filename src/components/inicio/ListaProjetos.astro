@@ -1,0 +1,33 @@
+---
+// Lista de projetos com nomes grandes. No computador, uma prévia segue o cursor;
+// no celular, a imagem aparece junto da linha.
+import { Image } from 'astro:assets';
+import { projetos } from '../../data/projetos.js';
+---
+<section class="projetos" id="projetos" aria-labelledby="projetos-titulo">
+  <h2 id="projetos-titulo" class="revela"><span class="linha"><span>Projetos</span></span></h2>
+  <ul class="lista-projetos">
+    {projetos.map((p) => (
+      <li>
+        <a href={`/projetos/${p.slug}/`} data-previa={p.slug}>
+          <span class="proj-nome">{p.nome}</span>
+          <span class="proj-tipo"><span class="proj-categoria">{p.categoria}</span>{p.tipo}</span>
+          <span class="proj-ano">{p.ano}</span>
+          <span class="proj-seta" aria-hidden="true"></span>
+          {p.capa && (
+            <Image src={p.capa} alt="" widths={[480, 800]} sizes="90vw" class:list={['proj-mini', p.pixel && 'pixel']} loading="lazy" />
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="previa" aria-hidden="true">
+    {projetos.filter((p) => p.capa).map((p) => (
+      <Image src={p.capa} alt="" widths={[640]} sizes="28rem" data-slug={p.slug} loading="lazy" />
+    ))}
+  </div>
+</section>
+
+<script>
+  import '../../scripts/previa-projetos.js';
+</script>

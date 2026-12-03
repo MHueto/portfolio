@@ -1,0 +1,15 @@
+/* ---------- 6. Sobre ---------- */
+.sobre { padding: var(--secao) var(--margem); }
+.sobre h2 { margin-bottom: 3rem; }
+.sobre-grade { display: grid; gap: 3rem; }
+.sobre-destaque { margin: 0 0 1.5rem; font: 700 clamp(1.5rem, 3.2vw, 2.6rem)/1.15 var(--titulo); font-stretch: 105%; letter-spacing: -.015em; max-width: 30ch; }
+.sobre-texto p:not(.sobre-destaque) { margin: 0; color: var(--apoio); max-width: 60ch; font-size: 1.15rem; }
+.sobre-texto p:not(.sobre-destaque) + p { margin-top: 1rem; }
+.comigo h3 { margin: 0 0 1rem; font: 800 1.1rem var(--titulo); font-stretch: 112%; color: var(--azul); }
+.comigo ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--marinho); }
+.comigo li { padding: 1rem 0 1rem 2rem; border-bottom: 1px solid var(--linha); position: relative; font-weight: 700; font-size: 1.1rem; }
+.comigo li::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .9rem; height: 2px; background: var(--vermelho); }
+
+@media (min-width: 64rem) {
+  .sobre-grade { grid-template-columns: 1.4fr 1fr; gap: 5rem; align-items: start; }
+}

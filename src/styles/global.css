@@ -1,0 +1,24 @@
+/* ==========================================================
+   Portfólio Mateus Hueto: estilos do portfólio (página inicial e páginas de projeto).
+   Este arquivo só junta as partes, NA ORDEM abaixo. A ordem importa:
+   uma regra mais abaixo vence uma regra igual mais acima.
+   Paleta e fontes ficam em comum/base.css.
+   Os sites conceito têm o próprio CSS em conceitos/.
+   ========================================================== */
+
+@import './comum/base.css';
+@import './inicio/abertura.css';
+@import './comum/menu.css';
+@import './comum/revelar.css';
+@import './comum/botoes.css';
+@import './inicio/quem-sou.css';
+@import './inicio/galeria.css';
+@import './inicio/caso.css';
+@import './comum/antes-depois.css';
+@import './inicio/projetos.css';
+@import './inicio/processo.css';
+@import './inicio/sobre.css';
+@import './inicio/contato.css';
+@import './comum/rodape.css';
+@import './pagina-projeto.css';
+@import './comum/movimento.css';

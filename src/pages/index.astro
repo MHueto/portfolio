@@ -1,0 +1,48 @@
+---
+// Página inicial. Cada seção é um componente em src/components/inicio/.
+// Para mudar um texto, abra o componente da seção. Para mudar a ordem, troque as linhas abaixo.
+import Base from '../layouts/Base.astro';
+import Topo from '../components/comum/Topo.astro';
+import Rodape from '../components/comum/Rodape.astro';
+import Abertura from '../components/inicio/Abertura.astro';
+import QuemSou from '../components/inicio/QuemSou.astro';
+import Galeria from '../components/inicio/Galeria.astro';
+import Caso from '../components/inicio/Caso.astro';
+import ListaProjetos from '../components/inicio/ListaProjetos.astro';
+import Processo from '../components/inicio/Processo.astro';
+import Sobre from '../components/inicio/Sobre.astro';
+import Contato from '../components/inicio/Contato.astro';
+import { site } from '../data/site.js';
+import { projetos } from '../data/projetos.js';
+
+// Lista de projetos para o Google entender o que há no portfólio.
+const dados = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Projetos de Mateus Hueto',
+  itemListElement: projetos.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1, url: `${site.url}/projetos/${p.slug}/`, name: p.nome,
+  })),
+}];
+---
+<Base dados={dados}>
+  <Abertura />          <!-- 0. abertura "WEB DEVELOPER" -->
+  <Topo />
+
+  <main id="inicio">
+    <QuemSou />         <!-- 1. quem sou -->
+    <Galeria />         <!-- 2. o que eu faço -->
+    <Caso />            <!-- 3. antes e depois -->
+    <ListaProjetos />   <!-- 4. projetos -->
+    <Processo />        <!-- 5. como eu trabalho -->
+    <Sobre />           <!-- 6. sobre mim -->
+    <Contato />         <!-- 7. contato -->
+  </main>
+
+  <Rodape />
+
+  <script>
+    // Textos que aparecem linha por linha (usado em várias seções).
+    import '../scripts/revelar.js';
+  </script>
+</Base>

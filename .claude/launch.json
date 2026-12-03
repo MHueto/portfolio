@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "eletromin",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "projetos-antigos/eletromin-site/work/site/server.mjs"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
+    }
+  ]
+}

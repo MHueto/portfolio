@@ -1,0 +1,86 @@
+---
+// Layout base: <head> com SEO completo, fontes locais e estilos globais.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/global.css';
+// Pré-carrega a fonte dos títulos (a primeira coisa que aparece na tela).
+import fonteTitulo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { site } from '../data/site.js';
+
+const {
+  titulo = site.titulo,
+  descricao = site.descricao,
+  imagem = '/og.png',
+  tipo = 'website',
+  dados = [],          // JSON-LD extra da página
+} = Astro.props;
+
+const canonico = new URL(Astro.url.pathname, site.url).href;
+const imagemAbs = new URL(imagem, site.url).href;
+
+// Dados estruturados que valem para todas as páginas: a pessoa e o site.
+const pessoa = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#mateus`,
+  name: site.nome,
+  jobTitle: site.cargo,
+  url: site.url,
+  // Sem o e-mail aqui: ele fica dividido no HTML para dificultar a vida dos robôs de spam.
+  sameAs: [site.github, site.instagram].filter(Boolean),
+  // Só o que o Mateus domina de verdade.
+  knowsAbout: ['Criação de sites', 'Desenvolvimento web', 'HTML', 'CSS', 'Design responsivo'],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#site`,
+  url: site.url,
+  name: 'Mateus Hueto',
+  inLanguage: 'pt-BR',
+  author: { '@id': `${site.url}/#mateus` },
+};
+const jsonld = [pessoa, website, ...dados];
+const especulacao = { prerender: [{ where: { href_matches: ['/projetos/*', '/conceitos/*'] }, eagerness: 'moderate' }] };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={site.nome} />
+    <meta name="theme-color" content="#E63946" />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content="Mateus Hueto" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={imagemAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mateus Hueto, desenvolvedor web" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={imagemAbs} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+    <!-- Chrome e Edge preparam a página do projeto quando o mouse para sobre o link (os outros ignoram). -->
+    <script type="speculationrules" set:html={JSON.stringify(especulacao)} />
+  </head>
+  <body>
+    <a class="pular" href="#inicio">Pular para o conteúdo</a>
+    <slot />
+  </body>
+</html>

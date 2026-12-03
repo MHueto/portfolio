@@ -1,0 +1,173 @@
+---
+// CONCEITO: "Chapa 41", hamburgueria fictícia.
+// Feito só com HTML e CSS. O filtro do cardápio usa botões de opção (radio) + o seletor :has(),
+// sem nenhuma linha de JavaScript. A ilustração do hambúrguer é desenhada em SVG (código).
+import '@fontsource-variable/archivo/wdth.css';
+import FaixaConceito from '../../components/conceitos/FaixaConceito.astro';
+import '../../styles/conceitos/chapa-41.css'; // todo o visual deste conceito
+
+const itens = [
+  { cat: 'burger', nome: 'Smash 41', desc: 'Dois blends de 90 g prensados na chapa, cheddar, cebola caramelizada e molho da casa.', preco: '32', destaque: 'O mais pedido' },
+  { cat: 'burger', nome: 'Clássico', desc: 'Um blend de 90 g, queijo prato, alface, tomate e maionese verde.', preco: '24' },
+  { cat: 'burger', nome: 'Bacon crocante', desc: 'Dois blends, bacon em tiras, cheddar e barbecue de rapadura.', preco: '36' },
+  { cat: 'burger', nome: 'Veggie da chapa', desc: 'Burger de grão-de-bico, queijo coalho, rúcula e geleia de pimenta.', preco: '30' },
+  { cat: 'acomp', nome: 'Batata rústica', desc: 'Com casca, alecrim e sal grosso. Porção para dois.', preco: '16' },
+  { cat: 'acomp', nome: 'Onion rings', desc: 'Anéis de cebola empanados na cerveja, com maionese de alho.', preco: '18' },
+  { cat: 'bebida', nome: 'Milk-shake de doce de leite', desc: '400 ml, com calda quente e farofa de paçoca.', preco: '19' },
+  { cat: 'bebida', nome: 'Limonada da casa', desc: 'Limão espremido na hora, hortelã e gengibre.', preco: '10' },
+];
+const filtros = [
+  { id: 'tudo', rotulo: 'Tudo' },
+  { id: 'burger', rotulo: 'Burgers' },
+  { id: 'acomp', rotulo: 'Acompanhamentos' },
+  { id: 'bebida', rotulo: 'Bebidas' },
+];
+const faixa = ['Smash duplo', 'Batata rústica', 'Milk-shake de doce de leite', 'Molho da casa', 'Pão de batata na manteiga'];
+// Sem número de telefone: no conceito, o WhatsApp abre com a mensagem pronta e a pessoa escolhe o contato.
+const pedido = 'https://wa.me/?text=' + encodeURIComponent('Oi, Chapa 41! Quero pedir 1 Smash 41 e 1 batata rústica.');
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapa 41 · Hambúrguer na chapa (projeto conceito)</title>
+  <meta name="description" content="Projeto conceito de Mateus Hueto: site de uma hamburgueria fictícia, com cardápio filtrável e pedido pelo WhatsApp." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#1a1210" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <FaixaConceito nome="Chapa 41" />
+
+  <header class="topo">
+    <a class="logo" href="#inicio" aria-label="Chapa 41, início">Chapa<span>41</span></a>
+    <nav aria-label="Seções">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#combo">Combo</a>
+      <a href="#pedir">Como pedir</a>
+      <a href="#horario">Horário</a>
+    </nav>
+    <a class="botao botao-mostarda topo-pedir" href={pedido} target="_blank" rel="noopener">Pedir</a>
+  </header>
+
+  <main id="inicio">
+    <section class="heroi" aria-labelledby="heroi-titulo">
+      <div class="heroi-texto">
+        <h1 id="heroi-titulo">
+          <span>Prensado</span>
+          <span class="amarelo">na chapa,</span>
+          <span>na sua frente.</span>
+        </h1>
+        <p>Blend de 90 g amassado na chapa quente até a borda ficar crocante. Queijo derretendo, pão de batata selado na manteiga e nada de pressa.</p>
+        <div class="acoes">
+          <a class="botao botao-mostarda" href="#cardapio">Ver o cardápio</a>
+          <a class="botao botao-contorno" href={pedido} target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="heroi-arte">
+        <svg class="burger" viewBox="0 0 420 400" role="img" aria-label="Ilustração de um hambúrguer duplo com queijo derretendo">
+          <g class="vapor" fill="none" stroke="#fff3dc" stroke-width="6" stroke-linecap="round">
+            <path d="M165 66q-14-14 0-26t0-26" />
+            <path d="M210 58q-14-14 0-26t0-26" />
+            <path d="M255 66q-14-14 0-26t0-26" />
+          </g>
+          <ellipse cx="210" cy="386" rx="168" ry="10" fill="#000" opacity=".35" />
+          <path d="M44 326H376Q376 372 330 372H90Q44 372 44 326Z" fill="#e8973a" />
+          <rect x="42" y="288" width="336" height="40" rx="20" fill="#5a2e1e" />
+          <g fill="#3f1f13"><ellipse cx="96" cy="318" rx="7" ry="3" /><ellipse cx="214" cy="320" rx="8" ry="3" /><ellipse cx="330" cy="316" rx="7" ry="3" /></g>
+          <path d="M46 278H374V292H300Q300 310 290 310Q280 310 280 292H160Q160 306 151 306Q142 306 142 292H46Z" fill="#ffc12e" />
+          <rect x="40" y="242" width="340" height="40" rx="20" fill="#5a2e1e" />
+          <g fill="#3f1f13"><ellipse cx="84" cy="270" rx="7" ry="3" /><ellipse cx="176" cy="274" rx="8" ry="3" /><ellipse cx="268" cy="272" rx="7" ry="3" /><ellipse cx="350" cy="268" rx="6" ry="3" /></g>
+          <path d="M46 230H374V244H336Q336 264 326 264Q316 264 316 244H236Q236 258 228 258Q220 258 220 244H128Q128 268 117 268Q106 268 106 244H46Z" fill="#ffc12e" />
+          <rect x="64" y="214" width="140" height="20" rx="10" fill="#e8452c" />
+          <rect x="212" y="214" width="146" height="20" rx="10" fill="#e8452c" />
+          <path d="M40 198H380V206a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0a17 14 0 0 1-34 0Z" fill="#6cb33f" />
+          <path d="M50 190C50 120 120 80 210 80C300 80 370 120 370 190Q370 202 358 202H62Q50 202 50 190Z" fill="#e8973a" />
+          <path d="M95 150C105 122 138 104 176 99" fill="none" stroke="#f6c27a" stroke-width="10" stroke-linecap="round" />
+          <g fill="#fff3dc">
+            <ellipse cx="152" cy="120" rx="7" ry="4" transform="rotate(-25 152 120)" />
+            <ellipse cx="206" cy="106" rx="7" ry="4" transform="rotate(5 206 106)" />
+            <ellipse cx="262" cy="118" rx="7" ry="4" transform="rotate(28 262 118)" />
+            <ellipse cx="122" cy="152" rx="7" ry="4" transform="rotate(-35 122 152)" />
+            <ellipse cx="182" cy="144" rx="7" ry="4" transform="rotate(-10 182 144)" />
+            <ellipse cx="240" cy="142" rx="7" ry="4" transform="rotate(15 240 142)" />
+            <ellipse cx="300" cy="152" rx="7" ry="4" transform="rotate(35 300 152)" />
+            <ellipse cx="152" cy="178" rx="7" ry="4" transform="rotate(-15 152 178)" />
+            <ellipse cx="212" cy="174" rx="7" ry="4" />
+            <ellipse cx="272" cy="178" rx="7" ry="4" transform="rotate(20 272 178)" />
+          </g>
+        </svg>
+        <p class="selo"><span>a partir de</span>R$ 24</p>
+      </div>
+    </section>
+
+    <div class="faixa-correndo" aria-hidden="true">
+      <div class="faixa-trilho">
+        {[...faixa, ...faixa].map((t) => <span>{t}</span>)}
+      </div>
+    </div>
+
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="cardapio-cabeca">
+        <h2 id="cardapio-titulo">Cardápio</h2>
+        <fieldset class="filtros">
+          <legend class="sr">Mostrar no cardápio</legend>
+          {filtros.map((f, i) => (
+            <>
+              <input type="radio" name="filtro" id={`f-${f.id}`} checked={i === 0} />
+              <label for={`f-${f.id}`}>{f.rotulo}</label>
+            </>
+          ))}
+        </fieldset>
+      </div>
+      <ul class="itens">
+        {itens.map((it) => (
+          <li class="item" data-cat={it.cat}>
+            <h3>{it.nome}</h3>
+            {it.destaque && <span class="item-destaque">{it.destaque}</span>}
+            <p>{it.desc}</p>
+            <span class="item-preco"><small>R$</small>{it.preco}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="combo" id="combo" aria-labelledby="combo-titulo">
+      <h2 id="combo-titulo">Combo da casa</h2>
+      <p class="combo-itens">Smash 41 <span aria-hidden="true">+</span> batata rústica <span aria-hidden="true">+</span> limonada</p>
+      <p class="combo-preco"><small>R$</small>49</p>
+      <p class="combo-nota">Todo dia, enquanto tiver pão.</p>
+      <a class="botao botao-carvao" href={pedido} target="_blank" rel="noopener">Quero o combo</a>
+    </section>
+
+    <section class="pedir" id="pedir" aria-labelledby="pedir-titulo">
+      <h2 id="pedir-titulo">Como pedir</h2>
+      <ol class="passos">
+        <li><span aria-hidden="true">1</span><h3>Escolha</h3><p>Monte o pedido olhando o cardápio, com calma, sem ninguém esperando na linha.</p></li>
+        <li><span aria-hidden="true">2</span><h3>Mande</h3><p>O botão abre o WhatsApp com a mensagem já escrita. É só enviar.</p></li>
+        <li><span aria-hidden="true">3</span><h3>Receba</h3><p>Retire no balcão em uns 20 minutos ou receba em casa.</p></li>
+      </ol>
+      <a class="botao botao-mostarda" href={pedido} target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      <p class="nota-conceito">Neste conceito o botão abre o WhatsApp com a mensagem pronta e você escolhe o contato. No site de verdade, a conversa vai direto para a hamburgueria.</p>
+    </section>
+
+    <section class="horario" id="horario" aria-labelledby="horario-titulo">
+      <h2 id="horario-titulo">Chapa ligada</h2>
+      <dl>
+        <div><dt>Terça a quinta</dt><dd>18h às 23h</dd></div>
+        <div><dt>Sexta e sábado</dt><dd>18h à meia-noite</dd></div>
+        <div><dt>Domingo</dt><dd>18h às 23h</dd></div>
+        <div><dt>Segunda</dt><dd>Chapa desligada</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="logo" href="#inicio">Chapa<span>41</span></a>
+    <p>Hambúrguer na chapa, delivery e balcão.</p>
+    <p class="rodape-credito">Projeto conceito criado por <a href="/">Mateus Hueto</a>. A Chapa 41 é um negócio fictício.</p>
+  </footer>
+</body>
+</html>

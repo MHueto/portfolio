@@ -1,0 +1,15 @@
+/* ---------- 3. Antes e depois ---------- */
+.caso { padding: var(--secao) var(--margem); display: grid; gap: 2rem; }
+.caso-cabeca { display: grid; gap: 1.25rem; }
+.caso-cabeca p { margin: 0; max-width: 52ch; color: var(--apoio); font-size: 1.15rem; }
+.caso-entregas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--linha); }
+.caso-entregas li { padding: 1rem 0 1rem 2rem; border-bottom: 1px solid var(--linha); position: relative; }
+.caso-entregas li::before { content: ''; position: absolute; left: 0; top: 1.45rem; width: .9rem; height: 2px; background: var(--vermelho); }
+.caso .link-seta { justify-self: start; }
+
+@media (min-width: 64rem) {
+  .caso { grid-template-columns: 1fr; }
+  .caso-cabeca { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; }
+  .caso-entregas { grid-template-columns: repeat(3, 1fr); column-gap: 2rem; border-top: 0; }
+  .caso-entregas li { border-top: 1px solid var(--linha); }
+}

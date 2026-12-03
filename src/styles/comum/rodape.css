@@ -1,0 +1,5 @@
+/* ---------- Rodapé ---------- */
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.75rem var(--margem); background: var(--marinho); color: var(--gelo); }
+.rodape p { margin: 0; }
+.rodape strong { color: var(--claro); }
+.rodape a { color: var(--claro); font-weight: 700; }

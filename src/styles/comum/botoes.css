@@ -1,0 +1,14 @@
+/* ---------- Botões e links ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 800 1.05rem/1.1 var(--titulo); font-stretch: 112%;
+  background: var(--vermelho); color: var(--claro); text-decoration: none;
+  border: 2px solid var(--vermelho); border-radius: 99px; padding: .95rem 1.6rem; cursor: pointer;
+  transition: background-color .3s var(--curva), color .3s var(--curva), border-color .3s var(--curva), translate .3s var(--curva);
+}
+.botao:hover { background: var(--marinho); border-color: var(--marinho); translate: 0 -2px; }
+.botao-contorno { background: transparent; color: var(--marinho); border-color: var(--marinho); }
+.botao-contorno:hover { color: var(--claro); }
+.link-seta { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: .15rem; }
+.link-seta::after { content: ''; width: .55rem; height: .55rem; border-top: 2px solid; border-right: 2px solid; rotate: 45deg; transition: translate .3s var(--curva); }
+.link-seta:hover::after { translate: .25rem 0; }

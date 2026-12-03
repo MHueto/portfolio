@@ -1,0 +1,11 @@
+/* ---------- 1. Quem sou ---------- */
+.quem { min-height: 100svh; display: grid; align-content: center; gap: clamp(2rem, 5vw, 3.5rem); padding: 7rem var(--margem) 4rem; }
+.quem h1 {
+  margin: 0; font-family: var(--titulo); font-stretch: 125%; font-weight: 900;
+  font-size: clamp(2.4rem, 7.6vw, 7.5rem); line-height: .93; letter-spacing: -.035em;
+}
+.quem em { font-style: normal; color: var(--vermelho); }
+.quem-rodape { display: flex; flex-wrap: wrap; gap: 1.75rem 4rem; align-items: center; justify-content: space-between; max-width: 76rem; }
+.quem-rodape p { margin: 0; max-width: 48ch; color: var(--apoio); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.quem-rodape strong { color: var(--marinho); }
+.quem-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }

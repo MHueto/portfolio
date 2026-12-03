@@ -1,0 +1,21 @@
+---
+// Abertura "WEB DEVELOPER" (decorativa). O JS liga a animação; sem JS ela fica parada
+// e o site aparece logo abaixo. O CSS fica em src/styles/inicio/abertura.css.
+---
+<section class="intro" id="intro" aria-hidden="true">
+  <div class="intro-palco">
+    <div class="intro-texto">
+      <span class="intro-linha">{[...'WEB'].map((l, i) => <span class="letra" style={`--i:${i}`}>{l}</span>)}</span>
+      <span class="intro-linha">
+        <span class="grupo">{[...'DEVE'].map((l, i) => <span class="letra" style={`--i:${i + 3}`} data-alvo={i === 0 ? 'sim' : undefined}>{l}</span>)}</span><span class="grupo">{[...'LOPER'].map((l, i) => <span class="letra" style={`--i:${i + 7}`}>{l}</span>)}</span>
+      </span>
+    </div>
+    <div class="intro-cobre"></div>
+    <p class="intro-dica">Role para entrar <span class="seta"></span></p>
+  </div>
+</section>
+<a class="intro-pular" href="#inicio">Pular abertura</a>
+
+<script>
+  import '../../scripts/abertura.js';
+</script>

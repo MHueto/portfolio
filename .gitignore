@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+.backup-reorganizacao/
+
+# Ficam fora do Git: código antigo (tem repositórios próprios) e a ferramenta do Claude
+projetos-antigos/
+tools/

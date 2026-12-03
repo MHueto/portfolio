@@ -1,0 +1,23 @@
+---
+import { site } from '../../data/site.js';
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <p>© {ano} {site.nome} · {site.cargo}</p>
+  <!-- Medido de verdade no aparelho de quem visita (preenchido pelo JS). -->
+  <p class="velocidade" hidden>Esta página carregou em <strong data-tempo></strong> no seu aparelho.</p>
+  <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+</footer>
+<script>
+  // Mede o tempo real de carregamento desta visita (Navigation Timing API).
+  addEventListener('load', () => {
+    setTimeout(() => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      const el = document.querySelector('.velocidade');
+      if (!nav || !el || !nav.loadEventEnd || document.prerendering || nav.activationStart > 0) return;
+      const s = (nav.loadEventEnd / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+      el.querySelector('[data-tempo]').textContent = `${s} s`;
+      el.hidden = false;
+    }, 0);
+  });
+</script>

@@ -1,0 +1,159 @@
+---
+// CONCEITO: "Ponto do Café" refeito.
+// O site original foi um estudo do Mateus (cafeteria fictícia). Aqui ele foi refeito do zero,
+// com o mesmo cardápio e os mesmos horários. O formulário funciona só com HTML:
+// ele envia o campo "text" para o wa.me, que abre o WhatsApp com a mensagem pronta.
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import FaixaConceito from '../../components/conceitos/FaixaConceito.astro';
+import '../../styles/conceitos/ponto-do-cafe.css'; // todo o visual deste conceito
+
+// Cardápio e preços do site original.
+const cardapio = [
+  { grupo: 'Cafés', itens: [
+    { nome: 'Café expresso', desc: 'Curto, encorpado, tirado na hora', preco: '5,00' },
+    { nome: 'Cappuccino', desc: 'Expresso, leite vaporizado e canela', preco: '7,00' },
+  ] },
+  { grupo: 'Doces', itens: [
+    { nome: 'Bolo de cenoura', desc: 'Com cobertura de chocolate que escorre', preco: '8,00' },
+    { nome: 'Brownie', desc: 'Casquinha crocante, meio molhado por dentro', preco: '6,50' },
+  ] },
+  { grupo: 'Salgados', itens: [
+    { nome: 'Pão de queijo', desc: 'Saindo do forno a manhã inteira', preco: '4,50' },
+    { nome: 'Misto quente', desc: 'Na chapa, com queijo derretido de verdade', preco: '7,00' },
+  ] },
+  { grupo: 'Bebidas', itens: [
+    { nome: 'Suco natural', desc: 'Fruta da estação, sem açúcar se preferir', preco: '6,00' },
+    { nome: 'Chocolate quente', desc: 'Cremoso, para os dias frios', preco: '7,00' },
+  ] },
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ponto do Café · Cafeteria (projeto conceito)</title>
+  <meta name="description" content="Projeto conceito de Mateus Hueto: o site de estudo de uma cafeteria fictícia, refeito do zero." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#f6f0e6" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <FaixaConceito nome="O Ponto do Café" />
+
+  <header class="topo">
+    <a class="logo" href="#inicio">Ponto do Café<span aria-hidden="true"></span></a>
+    <nav aria-label="Seções">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#espaco">O espaço</a>
+      <a href="#horario">Horário</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="heroi" aria-labelledby="heroi-titulo">
+      <div class="heroi-texto">
+        <h1 id="heroi-titulo">Um café para <em>ficar</em> mais um pouco.</h1>
+        <p>Expresso tirado na hora, bolo do dia e mesas perto da janela. Um canto aconchegante para relaxar, estudar ou conversar com os amigos.</p>
+        <div class="acoes">
+          <a class="botao" href="#cardapio">Ver o cardápio</a>
+          <a class="link" href="#horario">Seg a sex, 8h às 18h</a>
+        </div>
+      </div>
+
+      <svg class="xicara" viewBox="0 0 440 440" role="img" aria-label="Xícara de café vista de cima, com um coração desenhado na espuma, sobre o pires">
+        <defs>
+          <radialGradient id="cafe">
+            <stop offset="0" stop-color="#9a5a34" /><stop offset=".72" stop-color="#7a4224" /><stop offset="1" stop-color="#55291a" />
+          </radialGradient>
+        </defs>
+        <circle cx="220" cy="220" r="214" fill="#eadfcc" />
+        <g fill="#5a2e18">
+          <g transform="translate(366 92) rotate(-30)"><ellipse rx="15" ry="10" /><path d="M-11 0q5.5-5 11 0t11 0" fill="none" stroke="#38190c" stroke-width="2.5" stroke-linecap="round" /></g>
+          <g transform="translate(392 134) rotate(24)"><ellipse rx="15" ry="10" /><path d="M-11 0q5.5-5 11 0t11 0" fill="none" stroke="#38190c" stroke-width="2.5" stroke-linecap="round" /></g>
+          <g transform="translate(70 360) rotate(52)"><ellipse rx="15" ry="10" /><path d="M-11 0q5.5-5 11 0t11 0" fill="none" stroke="#38190c" stroke-width="2.5" stroke-linecap="round" /></g>
+        </g>
+        <circle cx="212" cy="232" r="150" fill="#2b1d16" opacity=".12" />
+        <circle cx="204" cy="222" r="150" fill="#fffaf2" />
+        <circle cx="204" cy="222" r="118" fill="none" stroke="#efe4d3" stroke-width="5" />
+        <g fill="#cbbba5" transform="rotate(-40 150 322)">
+          <rect x="62" y="316" width="86" height="12" rx="6" />
+          <ellipse cx="160" cy="322" rx="22" ry="14" />
+        </g>
+        <rect x="288" y="203" width="88" height="38" rx="19" fill="#fffdf8" stroke="#e6dac8" stroke-width="3" />
+        <circle cx="210" cy="230" r="100" fill="#2b1d16" opacity=".1" />
+        <circle cx="204" cy="222" r="100" fill="#fffdf8" stroke="#e6dac8" stroke-width="3" />
+        <circle cx="204" cy="222" r="82" fill="url(#cafe)" />
+        <circle class="onda" cx="204" cy="222" r="80" fill="none" stroke="#d9a877" stroke-width="2" />
+        <path d="M204 262C162 234 152 208 168 192C181 179 199 185 204 200C209 185 227 179 240 192C256 208 246 234 204 262Z" fill="#f3e1c6" />
+      </svg>
+    </section>
+
+    <section class="espaco" id="espaco" aria-labelledby="espaco-titulo">
+      <h2 id="espaco-titulo" class="sr">O espaço</h2>
+      <p class="espaco-frase">Mesas perto da janela, tomada em todo canto e ninguém com pressa de você ir embora.</p>
+      <ul>
+        <li>Wi-Fi rápido, senha no balcão</li>
+        <li>Tomadas em todas as mesas</li>
+        <li>Silêncio de manhã, conversa à tarde</li>
+      </ul>
+    </section>
+
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="cardapio-cabeca">
+        <h2 id="cardapio-titulo">Cardápio</h2>
+        <p>Os preços de sempre, agora fáceis de ler.</p>
+      </div>
+      <div class="cardapio-grupos">
+        {cardapio.map((g) => (
+          <section class="grupo" aria-label={g.grupo}>
+            <h3>{g.grupo}</h3>
+            <ul>
+              {g.itens.map((it) => (
+                <li>
+                  <span class="nome">{it.nome}</span>
+                  <span class="pontos" aria-hidden="true"></span>
+                  <span class="preco">R$ {it.preco}</span>
+                  <span class="desc">{it.desc}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="horario" id="horario" aria-labelledby="horario-titulo">
+      <h2 id="horario-titulo">Horário</h2>
+      <dl>
+        <div><dt>Segunda a sexta</dt><dd>8h às 18h</dd></div>
+        <div><dt>Sábado</dt><dd>8h às 14h</dd></div>
+        <div><dt>Domingo</dt><dd>Fechado <small>(descanso merecido)</small></dd></div>
+      </dl>
+    </section>
+
+    <section class="contato" id="contato" aria-labelledby="contato-titulo">
+      <div>
+        <h2 id="contato-titulo">Fale com a gente</h2>
+        <p>Reserva para grupos, encomenda de bolo inteiro ou só um oi.</p>
+      </div>
+      <!-- Só HTML: o navegador monta o endereço wa.me/?text=... com o que a pessoa escreveu. -->
+      <form action="https://wa.me/" method="get" target="_blank">
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" name="text" rows="4" required placeholder="Oi! Queria encomendar um bolo de cenoura para sábado."></textarea>
+        <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+        <p class="nota-conceito">O site antigo pedia nome, e-mail, idade e até senha. Este pede só o necessário. No site de verdade, a mensagem vai direto para o WhatsApp do café.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="logo" href="#inicio">Ponto do Café<span aria-hidden="true"></span></a>
+    <p>Café, bolo e mesa perto da janela.</p>
+    <p class="rodape-credito">Projeto conceito: o Ponto do Café nasceu como um site de estudo de <a href="/">Mateus Hueto</a> e foi refeito do zero. É um negócio fictício.</p>
+  </footer>
+</body>
+</html>

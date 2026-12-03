@@ -1,0 +1,9 @@
+/* Troca de página suave entre o portfólio e os projetos. Só CSS: quem não tem suporte troca normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
