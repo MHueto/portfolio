@@ -107,14 +107,14 @@ Portifólio/
 | Arquivo               | Usado em                     | Faz                                             |
 | --------------------- | ---------------------------- | ----------------------------------------------- |
 | `movimento.js`        | todos abaixo                 | `?animar` e "reduzir movimento"                 |
-| `abertura.js`         | Abertura                     | a animação "WEB DEVELOPER"                      |
+| `abertura.js`         | Abertura                     | a animação "WEB DEVELOPER" (roda sempre) e o botão "Pular abertura" |
 | `revelar.js`          | página inicial e de projeto  | textos que aparecem linha por linha             |
 | `galeria.js`          | Galeria                      | painéis que andam para o lado ao rolar          |
 | `antes-depois.js`     | AntesDepois                  | o controle deslizante e a "espiada"             |
 | `previa-projetos.js`  | ListaProjetos                | a prévia que segue o cursor                     |
 | `contato.js`          | Contato                      | monta o e-mail e faz o formulário abrir o WhatsApp ou o e-mail |
 
-Sem JavaScript, ou com "reduzir movimento" ligado, todo o conteúdo continua aparecendo.
+Sem JavaScript, todo o conteúdo continua aparecendo. Com "reduzir movimento" ligado, só a abertura anima (com o botão para pular); o resto fica parado.
 
 ### Na URL
 

@@ -6,6 +6,7 @@ O tema "porta da geladeira com ímãs" foi **abandonado** no replanejamento. O n
 - **Paleta fixa (Coolors "Summer Ocean Breeze"):** `#E63946` vermelho (a tela da abertura), `#F1FAEE` off-white (o fundo do site, que "nasce" de dentro da letra), `#A8DADC`, `#457B9D` e `#1D3557` (texto).
 - **Tipografia (provisória):** Archivo Variable expandido (125%) peso 900 nos títulos e Atkinson Hyperlegible no texto, as duas auto-hospedadas.
 - **Movimento:** uma única curva (`cubic-bezier(.2,.8,.2,1)`), animando só `transform`, `opacity` e `clip-path`, com um momento forte por seção e respeito a `prefers-reduced-motion`.
+- **Abertura WEB DEVELOPER:** anima para todo mundo, mesmo com `prefers-reduced-motion` (decisão do Mateus, 03/12/2026). Ela só anda com a rolagem e tem o botão "Pular abertura" (pílula com borda clara, fixa no canto durante a animação), que leva direto ao site. O resto do site continua respeitando o reduzir movimento.
 - **Nada de "cara de IA":** sem eyebrows, sem cards iguais em grade, sem gradiente roxo e sem texto de enchimento.
 
 ## Decisões novas (03/12/2026)

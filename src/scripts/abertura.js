@@ -7,18 +7,26 @@
 //   depois de 0.97: o palco some e o "Quem sou" se revela, já no topo da tela.
 // O zoom fica limitado (até 9x) para as letras continuarem nítidas;
 // quem "cobre" a tela é um círculo que cresce de dentro do D.
-// Se o JS falhar ou a pessoa preferir menos movimento, a abertura fica parada
-// e o site continua funcionando normalmente logo abaixo.
+// A abertura anima para todo mundo, mesmo com "reduzir movimento" ligado (decisão do Mateus):
+// ela só anda quando a pessoa rola, e o botão "Pular abertura" leva direto ao site.
+// Se o JS falhar, a abertura fica parada e o site continua funcionando logo abaixo.
 // ============================================================
-import { poucoMovimento, limitar } from './movimento.js';
+import { limitar } from './movimento.js';
 
 const raiz = document.documentElement;
 raiz.classList.add('js');
 
 const intro = document.getElementById('intro');
 
-if (intro && !poucoMovimento) {
+if (intro) {
   raiz.classList.add('com-abertura');
+
+  // "Pular abertura": vai direto ao site, sem passar rolando pela animação.
+  document.querySelector('.intro-pular')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollTo({ top: intro.offsetHeight - innerHeight, behavior: 'instant' });
+    document.getElementById('inicio').focus({ preventScroll: true });
+  });
   const texto = intro.querySelector('.intro-texto');
   const cobre = intro.querySelector('.intro-cobre');
   const alvo = intro.querySelector('[data-alvo]');
