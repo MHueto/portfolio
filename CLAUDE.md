@@ -14,3 +14,6 @@ As ferramentas e como instalá-las num PC novo estão em `docs/FERRAMENTAS-CLAUD
 - **Back-end e lógica:** siga as skills do Superpowers (planejar, testar primeiro, depurar de forma sistemática).
 - **Segurança:** antes de entregar, rode `/security-review`. Use `insecure-defaults` para segredos e configs, e `supply-chain-risk-auditor` em dependências novas.
 - **Economia de tokens:** respostas curtas, sem repetir código inteiro sem necessidade.
+
+## Git
+- Commits e PRs sem a linha `Co-Authored-By: Claude` e sem o rodapé "Generated with Claude Code": o autor é só o Mateus.
