@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Topo from '../../components/comum/Topo.astro';
 import Rodape from '../../components/comum/Rodape.astro';
 import AntesDepois from '../../components/comum/AntesDepois.astro';
-import { site } from '../../data/site.js';
+import { site, caminho } from '../../data/site.js';
 import { projetos } from '../../data/projetos.js';
 
 export function getStaticPaths() {
@@ -43,10 +43,10 @@ const dados = [
 const externo = (u) => u.startsWith('http');
 ---
 <Base titulo={`${p.nome}: ${p.tipo} | Mateus Hueto`} descricao={p.resumo} tipo="article" dados={dados}>
-  <Topo base="/" />
+  <Topo base={caminho('/')} />
   <main id="inicio" class="projeto">
     <nav class="trilha" aria-label="Você está em">
-      <a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/#projetos">Projetos</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.nome}</span>
+      <a href={caminho('/')}>Início</a> <span aria-hidden="true">/</span> <a href={caminho('/#projetos')}>Projetos</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.nome}</span>
     </nav>
     <header class="projeto-cabeca">
       <h1 class="revela"><span class="linha"><span>{p.nome}</span></span></h1>
@@ -61,7 +61,7 @@ const externo = (u) => u.startsWith('http');
             <li>
               {externo(l.url)
                 ? <a class="botao botao-contorno" href={l.url} target="_blank" rel="noopener">{l.rotulo}</a>
-                : <a class="botao" href={l.url}>{l.rotulo}</a>}
+                : <a class="botao" href={caminho(l.url)}>{l.rotulo}</a>}
             </li>
           ))}
         </ul>
@@ -95,14 +95,14 @@ const externo = (u) => u.startsWith('http');
       </section>
     </div>
 
-    <a class="proximo" href={`/projetos/${proximo.slug}/`}>
+    <a class="proximo" href={caminho(`/projetos/${proximo.slug}/`)}>
       <span class="proximo-rotulo">Próximo projeto</span>
       <span class="proximo-nome">{proximo.nome}</span>
     </a>
 
     <section class="projeto-contato">
       <h2>Quer algo assim?</h2>
-      <a class="botao" href="/#contato">Vamos conversar</a>
+      <a class="botao" href={caminho('/#contato')}>Vamos conversar</a>
     </section>
   </main>
   <Rodape />

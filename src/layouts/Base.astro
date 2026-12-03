@@ -6,7 +6,7 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '../styles/global.css';
 // Pré-carrega a fonte dos títulos (a primeira coisa que aparece na tela).
 import fonteTitulo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import { site } from '../data/site.js';
+import { site, caminho } from '../data/site.js';
 
 const {
   titulo = site.titulo,
@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 
 const canonico = new URL(Astro.url.pathname, site.url).href;
-const imagemAbs = new URL(imagem, site.url).href;
+const imagemAbs = site.url + imagem;
 
 // Dados estruturados que valem para todas as páginas: a pessoa e o site.
 const pessoa = {
@@ -42,7 +42,7 @@ const website = {
   author: { '@id': `${site.url}/#mateus` },
 };
 const jsonld = [pessoa, website, ...dados];
-const especulacao = { prerender: [{ where: { href_matches: ['/projetos/*', '/conceitos/*'] }, eagerness: 'moderate' }] };
+const especulacao = { prerender: [{ where: { href_matches: [caminho('/projetos/*'), caminho('/conceitos/*')] }, eagerness: 'moderate' }] };
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -72,9 +72,9 @@ const especulacao = { prerender: [{ where: { href_matches: ['/projetos/*', '/con
     <meta name="twitter:description" content={descricao} />
     <meta name="twitter:image" content={imagemAbs} />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="icon" href={caminho('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={caminho('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={caminho('/sitemap.xml')} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
     <!-- Chrome e Edge preparam a página do projeto quando o mouse para sobre o link (os outros ignoram). -->
     <script type="speculationrules" set:html={JSON.stringify(especulacao)} />

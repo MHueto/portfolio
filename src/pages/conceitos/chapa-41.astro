@@ -4,6 +4,7 @@
 // sem nenhuma linha de JavaScript. A ilustração do hambúrguer é desenhada em SVG (código).
 import '@fontsource-variable/archivo/wdth.css';
 import FaixaConceito from '../../components/conceitos/FaixaConceito.astro';
+import { caminho } from '../../data/site.js';
 import '../../styles/conceitos/chapa-41.css'; // todo o visual deste conceito
 
 const itens = [
@@ -35,7 +36,7 @@ const pedido = 'https://wa.me/?text=' + encodeURIComponent('Oi, Chapa 41! Quero 
   <meta name="description" content="Projeto conceito de Mateus Hueto: site de uma hamburgueria fictícia, com cardápio filtrável e pedido pelo WhatsApp." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#1a1210" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={caminho('/favicon.svg')} type="image/svg+xml" />
 </head>
 <body>
   <FaixaConceito nome="Chapa 41" />
@@ -167,7 +168,7 @@ const pedido = 'https://wa.me/?text=' + encodeURIComponent('Oi, Chapa 41! Quero 
   <footer class="rodape">
     <a class="logo" href="#inicio">Chapa<span>41</span></a>
     <p>Hambúrguer na chapa, delivery e balcão.</p>
-    <p class="rodape-credito">Projeto conceito criado por <a href="/">Mateus Hueto</a>. A Chapa 41 é um negócio fictício.</p>
+    <p class="rodape-credito">Projeto conceito criado por <a href={caminho('/')}>Mateus Hueto</a>. A Chapa 41 é um negócio fictício.</p>
   </footer>
 </body>
 </html>

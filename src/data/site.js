@@ -1,6 +1,13 @@
 // Dados gerais do portfólio. Mude aqui e o site inteiro acompanha.
+
+// O endereço vem do astro.config.mjs (site + base): não precisa mudar aqui.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Monta um link interno com o começo certo: caminho('/projetos/') vira '/portfolio/projetos/'.
+export const caminho = (c) => base + c;
+
 export const site = {
-  url: 'https://mateushueto.com.br',  // trocar se o domínio final for outro (também em astro.config.mjs)
+  url: import.meta.env.SITE.replace(/\/$/, '') + base, // ex.: https://mhueto.github.io/portfolio
   nome: 'Mateus Hueto Silva',
   nomeCurto: 'Mateus',
   cargo: 'Desenvolvedor Web',

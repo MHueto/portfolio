@@ -2,11 +2,12 @@
 // Faixa no topo dos sites conceito: deixa claro que o negócio é fictício e leva de volta ao portfólio.
 // Com ?captura na URL ela some (usado só para tirar as imagens que aparecem no portfólio).
 interface Props { nome: string }
+import { caminho } from '../../data/site.js';
 const { nome } = Astro.props;
 ---
 <div class="faixa-conceito">
   <p><strong>Projeto conceito</strong> · {nome} é um negócio fictício, criado por Mateus Hueto para mostrar um estilo de site.</p>
-  <a href="/#projetos">Voltar ao portfólio</a>
+  <a href={caminho('/#projetos')}>Voltar ao portfólio</a>
 </div>
 <script is:inline>
   if (location.search.includes('captura')) document.documentElement.classList.add('captura');

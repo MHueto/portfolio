@@ -3,6 +3,7 @@
 // Sem JS (ou com pouco movimento), vira uma faixa com rolagem lateral normal.
 import { Image } from 'astro:assets';
 import { projetos } from '../../data/projetos.js';
+import { caminho } from '../../data/site.js';
 const p = Object.fromEntries(projetos.map((x) => [x.slug, x]));
 
 // Painéis com a imagem de um projeto. Os dois últimos (abertura e medidas) são feitos em HTML e CSS.
@@ -29,7 +30,7 @@ const total = comImagem.length + 2;
           <div class="painel-texto">
             <h3>{c.titulo}</h3>
             <p>{c.texto}</p>
-            <a href={`/projetos/${c.slug}/`}>{c.link}</a>
+            <a href={caminho(`/projetos/${c.slug}/`)}>{c.link}</a>
           </div>
         </li>
       ))}

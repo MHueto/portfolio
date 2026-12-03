@@ -7,6 +7,7 @@ import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import FaixaConceito from '../../components/conceitos/FaixaConceito.astro';
+import { caminho } from '../../data/site.js';
 import '../../styles/conceitos/ponto-do-cafe.css'; // todo o visual deste conceito
 
 // Cardápio e preços do site original.
@@ -38,7 +39,7 @@ const cardapio = [
   <meta name="description" content="Projeto conceito de Mateus Hueto: o site de estudo de uma cafeteria fictícia, refeito do zero." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#f6f0e6" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={caminho('/favicon.svg')} type="image/svg+xml" />
 </head>
 <body>
   <FaixaConceito nome="O Ponto do Café" />
@@ -153,7 +154,7 @@ const cardapio = [
   <footer class="rodape">
     <a class="logo" href="#inicio">Ponto do Café<span aria-hidden="true"></span></a>
     <p>Café, bolo e mesa perto da janela.</p>
-    <p class="rodape-credito">Projeto conceito: o Ponto do Café nasceu como um site de estudo de <a href="/">Mateus Hueto</a> e foi refeito do zero. É um negócio fictício.</p>
+    <p class="rodape-credito">Projeto conceito: o Ponto do Café nasceu como um site de estudo de <a href={caminho('/')}>Mateus Hueto</a> e foi refeito do zero. É um negócio fictício.</p>
   </footer>
 </body>
 </html>

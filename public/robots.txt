@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mateushueto.com.br/sitemap.xml

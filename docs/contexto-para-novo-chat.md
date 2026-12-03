@@ -84,7 +84,7 @@ O build gera 9 páginas e foi testado no computador e no celular.
   - a foto dele para o "Sobre";
   - vídeos ou prints.
 - O detalhe escondido planejado em `docs/plano-portfolio.md`. Exemplo: tocar 5 vezes no nome repete a abertura.
-- Publicar o site e registrar o domínio. O endereço `https://mateushueto.com.br` é provisório e aparece em `src/data/site.js` e `astro.config.mjs`.
+- O site está no GitHub Pages em https://mhueto.github.io/portfolio/ (publica sozinho a cada push na `main`). Para um domínio próprio, mude `site` e `base` no `astro.config.mjs`.
 - O repositório da Eletromin (`projetos-antigos/eletromin-site`) tem a branch `melhorias-esteticas` com o commit `39ab07a`, que ainda não foi enviado. Os commits usam o e-mail `290548494+MHueto@users.noreply.github.com`.
 
 ## 6. Como testar (notas para o Claude)

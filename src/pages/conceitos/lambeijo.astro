@@ -6,6 +6,7 @@ import '@fontsource-variable/fredoka';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import FaixaConceito from '../../components/conceitos/FaixaConceito.astro';
+import { caminho } from '../../data/site.js';
 import '../../styles/conceitos/lambeijo.css'; // todo o visual deste conceito
 
 const servicos = [
@@ -43,7 +44,7 @@ const agendar = 'https://wa.me/?text=' + encodeURIComponent('Oi, Lambeijo! Quero
   <meta name="description" content="Projeto conceito de Mateus Hueto: site de um pet shop fictício, com preços por porte, perguntas frequentes e agendamento pelo WhatsApp." />
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#dff2ff" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={caminho('/favicon.svg')} type="image/svg+xml" />
 </head>
 <body>
   <FaixaConceito nome="Lambeijo" />
@@ -175,7 +176,7 @@ const agendar = 'https://wa.me/?text=' + encodeURIComponent('Oi, Lambeijo! Quero
   <footer class="rodape">
     <a class="logo" href="#inicio">lambeijo<span aria-hidden="true"></span></a>
     <p>Banho e tosa com hora marcada · segunda a sábado, das 8h às 18h.</p>
-    <p class="rodape-credito">Projeto conceito criado por <a href="/">Mateus Hueto</a>. A Lambeijo é um negócio fictício.</p>
+    <p class="rodape-credito">Projeto conceito criado por <a href={caminho('/')}>Mateus Hueto</a>. A Lambeijo é um negócio fictício.</p>
   </footer>
 </body>
 </html>

@@ -3,13 +3,14 @@
 // no celular, a imagem aparece junto da linha.
 import { Image } from 'astro:assets';
 import { projetos } from '../../data/projetos.js';
+import { caminho } from '../../data/site.js';
 ---
 <section class="projetos" id="projetos" aria-labelledby="projetos-titulo">
   <h2 id="projetos-titulo" class="revela"><span class="linha"><span>Projetos</span></span></h2>
   <ul class="lista-projetos">
     {projetos.map((p) => (
       <li>
-        <a href={`/projetos/${p.slug}/`} data-previa={p.slug}>
+        <a href={caminho(`/projetos/${p.slug}/`)} data-previa={p.slug}>
           <span class="proj-nome">{p.nome}</span>
           <span class="proj-tipo"><span class="proj-categoria">{p.categoria}</span>{p.tipo}</span>
           <span class="proj-ano">{p.ano}</span>

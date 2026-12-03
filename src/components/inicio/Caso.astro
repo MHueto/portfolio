@@ -2,6 +2,7 @@
 // Caso de destaque: o antes e depois da Eletromin. Os textos vêm de src/data/projetos.js.
 import AntesDepois from '../comum/AntesDepois.astro';
 import { projetos } from '../../data/projetos.js';
+import { caminho } from '../../data/site.js';
 
 const eletromin = projetos.find((p) => p.slug === 'eletromin');
 ---
@@ -14,5 +15,5 @@ const eletromin = projetos.find((p) => p.slug === 'eletromin');
   <ul class="caso-entregas">
     {eletromin.entregas.slice(0, 3).map((e) => <li>{e}</li>)}
   </ul>
-  <a class="link-seta" href="/projetos/eletromin/">Ver o projeto completo</a>
+  <a class="link-seta" href={caminho('/projetos/eletromin/')}>Ver o projeto completo</a>
 </section>
